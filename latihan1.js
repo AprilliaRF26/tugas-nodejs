@@ -134,11 +134,11 @@ app.get("/convert/kelvin/:suhu", (req, res) => {
     })
 })
 
-app.get("/convert/desimal/:angka", (req, res) => {
-    let desimal = parseInt(req.params.angka);
+app.post("/convert/desimal", (req, res) => {
+    let desimal = parseInt(req.body.angka);
 
     res.json({
-        desimal: req.params.angka,
+        desimal: req.body.angka,
         result: {
             biner: desimal.toString(2),
             octal: desimal.toString(8),
@@ -147,12 +147,12 @@ app.get("/convert/desimal/:angka", (req, res) => {
     });
 });
 
-app.get("/convert/biner/:angka", (req, res) => {
-    let biner = req.params.angka;
+app.post("/convert/biner", (req, res) => {
+    let biner = req.body.angka;
     let desimal = parseInt(biner, 2);
 
     res.json({
-        biner: req.params.angka,
+        biner: req.body.angka,
         result: {
             desimal: desimal,
             octal: desimal.toString(8),
@@ -161,12 +161,12 @@ app.get("/convert/biner/:angka", (req, res) => {
     });
 });
 
-app.get("/convert/octal/:angka", (req, res) => {
-    let octal = req.params.angka;
+app.post("/convert/octal", (req, res) => {
+    let octal = req.body.angka;
     let desimal = parseInt(octal, 8);
 
     res.json({
-        octal: req.params.angka,
+        octal: req.body.angka,
         result: {
             desimal: desimal,
             biner: desimal.toString(2),
@@ -175,12 +175,12 @@ app.get("/convert/octal/:angka", (req, res) => {
     });
 });
 
-app.get("/convert/hexa/:angka", (req, res) => {
-    let hexa = req.params.angka;
+app.post("/convert/hexa", (req, res) => {
+    let hexa = req.body.angka;
     let desimal = parseInt(hexa, 16);
 
     res.json({
-        hexa: req.params.angka,
+        hexa: req.body.angka,
         result: {
             desimal: desimal,
             biner: desimal.toString(2),
@@ -188,7 +188,6 @@ app.get("/convert/hexa/:angka", (req, res) => {
         }
     });
 });
-
 app.post("/bmi", (req, res) => {
     let tinggi = Number(req.body.tinggi)
     let berat = Number(req.body.berat)
